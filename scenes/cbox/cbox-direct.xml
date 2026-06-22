@@ -2,7 +2,7 @@
 
 <scene>
 	<integrator type="direct">
-		<string name="sampling" value="light"/>
+		<string name="sampling" value="material"/>
 	</integrator>
 
 	<camera type="perspective">

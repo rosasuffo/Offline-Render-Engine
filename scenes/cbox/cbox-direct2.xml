@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 
 <scene>
-	<integrator type="path">
-		<string name="sampling" value="MIS"/>
+	<integrator type="direct">
+		<string name="sampling" value="light"/>
 	</integrator>
 
 	<camera type="perspective">

@@ -22,6 +22,9 @@
 
 NORI_NAMESPACE_BEGIN
 
+#define M_PI_OVER_2 1.57079632679489661923f
+#define M_PI_OVER_4 0.785398163397448309616f
+
 Point2f Warp::squareToUniformSquare(const Point2f &sample) {
     return sample;
 }
@@ -36,7 +39,7 @@ Point2f Warp::squareToTent(const Point2f &sample) {
     Point2f B = Point2f(1.0f, 0.0f);
     Point2f C = Point2f(0.0f, 1.0f);
 
-    float s = sqrt(sample[0]);
+	float s = sqrt(sample[0]);
 
     float alpha = 1 - s;
     float betha = sample[1] * s;
@@ -49,12 +52,12 @@ float Warp::squareToTentPdf(const Point2f &p) {
     //throw NoriException("Warp::squareToTentPdf() is not yet implemented!");
     
     // p has to be inside the triangle with vertex A(-1,0), B(1,0), C(0,1)
-    float maxX = 1;
+	// 1/area of the triangle ABC
     if (p[1] >= 0.0 && p[1] <= 1.0) 
     {
-        float x = maxX * (1 - p[1]);
-        if (p[0] >= -x && p[0] <= x) return 1;
-    }
+        float maxX = 1 - p[1];
+        if (p[0] >= -maxX && p[0] <= maxX) return 1;
+	}
 
     return 0;
 }
@@ -80,12 +83,12 @@ Vector3f Warp::squareToUniformHemisphere(const Point2f &sample) {
     //throw NoriException("Warp::squareToUniformHemisphere() is not yet implemented!");
     
     // coordenadas polares
-    float theta = acos(1 - sample[0]);
+    float theta = acos(sample[0]);
     float phi = 2 * M_PI * sample[1];
 
     float x = sin(theta) * cos(phi);
     float y = sin(theta) * sin(phi);
-    float z = cos(theta);
+    float z = sample[0]; // cos(theta)
 
     return Vector3f(x, y, z);
 }
@@ -101,20 +104,24 @@ Vector3f Warp::squareToCosineHemisphere(const Point2f &sample) {
 
     // mapear sample a [-1,1]^2
     Point2f sample2 = 2 * sample - Vector2f(1, 1);
+
+	if (sample2[0] == 0 && sample2[1] == 0) 
+        return Vector3f(0, 0, 1); 
+
     // mapeo cocentrico
     float theta, r;
     if (abs(sample2[0]) > abs(sample2[1])) {
         r = sample2[0];
-        theta = pow(M_PI, 4) * (sample2[1] / sample[0]);
+        theta = M_PI_OVER_4 * (sample2[1] / sample2[0]);
     }
     else {
         r = sample2[1]; 
-        theta = M_PI * M_PI - pow(M_PI, 4) * (sample2[1] / sample[0]); // es pi/4
+        theta = M_PI_OVER_2 - M_PI_OVER_4 * (sample2[0] / sample2[1]);
     }
     Point2f cocentricPt = r * Point2f(cos(theta), sin(theta));
 
     // calculo de Z
-    float z = sqrt(std::max((float)0, 1 - cocentricPt[0] * cocentricPt[0] - cocentricPt[1] * cocentricPt[1]));
+    float z = sqrt(std::max(0.f, 1 - cocentricPt[0] * cocentricPt[0] - cocentricPt[1] * cocentricPt[1]));
 
     return Vector3f(cocentricPt[0], cocentricPt[1], z);
 }

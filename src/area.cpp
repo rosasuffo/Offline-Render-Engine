@@ -37,9 +37,7 @@ public:
     }
 
     Color3f eval(const EmitterQueryRecord &lRec) const {
-        // COMPLETAR
         // luces de area de radiancia uniforme.
-        // comprobar si la direccion del rayo incidente está alineado con la normal
         if ((lRec.n_ref).dot(lRec.wi) <= 0.0f)
             return Color3f(0.f);
         return m_radiance;

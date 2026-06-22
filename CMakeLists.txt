@@ -89,6 +89,7 @@ add_executable(nori
   src/mirror.cpp
   src/dielectric.cpp
   src/direct.cpp
+  src/direct_p1.cpp
   src/area.cpp
   src/path.cpp
   src/path_nee.cpp

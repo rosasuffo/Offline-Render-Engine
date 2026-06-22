@@ -42,11 +42,11 @@ public:
         if (!scene->rayIntersect(ray, its))
             return res;
 
-        // si el rayo intersecta con punto p
-        // si es luz, devolver radiancia
+        // si el rayo interseca con luz, devolver radiancia
         if (its.mesh->isEmitter()) {
             EmitterQueryRecord lRec(ray.o, its.p, its.shFrame.n, -ray.d);
-            res += its.mesh->getEmitter()->eval(lRec);
+            res = its.mesh->getEmitter()->eval(lRec);
+            return res;
         }
 
         if (m_sampling == SAMPLING_MODE::LIGHT || m_sampling == SAMPLING_MODE::MIS) {
