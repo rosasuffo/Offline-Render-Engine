@@ -57,7 +57,7 @@ void Scene::activate() {
             m_emitters.push_back(mesh->getEmitter());
     }
 
-    // iniciar funcion probabilidad
+	// Funcion de probabilidad discreta de los emisores, proporcional a area * luminancia
     dpdf = new DiscretePDF();
     dpdf->reserve(m_emitters.size());
     for (Emitter* e : m_emitters) {
@@ -138,7 +138,7 @@ std::string Scene::toString() const {
 Color3f Scene::sampleEmitter(EmitterQueryRecord &lRec, Sampler &sampler) const {
     if (m_emitters.empty()) return Color3f(0.0);
 
-    // elegir emisor, renormalizar el nº aleatorio para evitar fallos
+	// funcion de probabilidad uniforme para elegir un emisor
     DiscretePDF dpdf_unif;
     dpdf_unif.clear();
     dpdf_unif.reserve(m_emitters.size());
@@ -153,6 +153,7 @@ Color3f Scene::sampleEmitter(EmitterQueryRecord &lRec, Sampler &sampler) const {
     Point2f s2 = sampler.next2D();
     Color3f light_sample = m_emitters[idx]->sample(lRec, s2);
 
+	// aplicar la pdf de importancia de los emisores para ponderar la muestra por la probabilidad de haber elegido ese emisor
     lRec.pdfImp = (*dpdf)[idx];
     return light_sample / lRec.pdfImp;
 }

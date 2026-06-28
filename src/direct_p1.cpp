@@ -14,11 +14,11 @@ NORI_NAMESPACE_BEGIN
  * \brief Direct illumination: integrator that implements material sampling, emitter light sampling,
  and some basic multiple importance sampling.
  */
-class DirectIllumination : public Integrator {
+class DirectIlluminationP1 : public Integrator {
     enum class SAMPLING_MODE {MATERIAL, LIGHT, MIS};
 
 public:
-    DirectIllumination(const PropertyList &propList) {
+    DirectIlluminationP1(const PropertyList &propList) {
         /* Sampling mode */
         std::string sampling = propList.getString("sampling", "material");
         if (sampling == std::string("MIS"))
@@ -87,5 +87,5 @@ private:
     SAMPLING_MODE m_sampling;
 };
 
-NORI_REGISTER_CLASS(DirectIllumination, "direct_p1");
+NORI_REGISTER_CLASS(DirectIlluminationP1, "direct_p1");
 NORI_NAMESPACE_END

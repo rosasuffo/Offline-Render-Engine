@@ -25,15 +25,6 @@
 
 NORI_NAMESPACE_BEGIN
 
-static inline void canonicalToBarycntric(const Point2f& p, float& a, float& b, float& c) {
-    const float x = p[0];
-    const float y = p[1];
-    c = y;
-    const float s = 1.f - c;
-    b = 0.5f * (x + s);
-    a = s - b;
-}
-
 Mesh::Mesh() { }
 
 Mesh::~Mesh() {

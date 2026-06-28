@@ -15,9 +15,10 @@ public:
 
     Color3f sample(EmitterQueryRecord &lRec, const Point2f &sample) const {
         Normal3f pNormal;
-        Point3f p = m_mesh->samplePoint(sample, pNormal);  // obtener punto aleatorio de la malla dell emisor
+        Point3f p = m_mesh->samplePoint(sample, pNormal);  // obtener punto aleatorio de la malla del emisor
         lRec.n_sample = pNormal; 
         lRec.p_sample = p;        
+
         lRec.dist = (p - lRec.p_ref).norm();
         lRec.wi = (p - lRec.p_ref).normalized();  
         lRec.pdfSolidAngle = pdfSolidAngle(lRec);

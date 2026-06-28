@@ -25,22 +25,7 @@ class PathTracing : public Integrator {
 	enum class SAMPLING_MODE {MATERIAL, LIGHT, MIS};
 
 public:
-    PathTracing(const PropertyList& propList) {
-        /* Sampling mode */
-        std::string sampling = propList.getString("sampling", "material");
-        if (sampling == std::string("MIS"))
-        {
-            m_sampling = SAMPLING_MODE::MIS;
-        }
-        else if (sampling == std::string("light"))
-        {
-            m_sampling = SAMPLING_MODE::LIGHT;
-        }
-        else
-        {
-            m_sampling = SAMPLING_MODE::MATERIAL;
-        }
-	}
+    PathTracing(const PropertyList& propList) {	}
 
     Color3f Li(const Scene* scene, Sampler* sampler, const Ray3f& ray) const {
         Color3f L(0.f);

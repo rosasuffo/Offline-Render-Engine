@@ -113,7 +113,8 @@ public:
                 lRec2.emitter = e;
                 lRec2.p_ref = its.p;
                 lRec2.p_sample = its2.p;
-                lRec2.n_ref = its2.shFrame.n;
+                lRec2.n_ref = its.shFrame.n;
+				lRec2.n_sample = its2.shFrame.n;
                 lRec2.dist = (its2.p - its.p).norm();
                 lRec2.wi = (its.p - its2.p).normalized();
                 Color3f radiance = e->eval(lRec2);
@@ -128,7 +129,6 @@ public:
                     }
 
                     res += (brdfWeight * radiance) * weight_mat;
-                    res /= 2;
                 }
                 else {
                     res += radiance * brdfWeight;
